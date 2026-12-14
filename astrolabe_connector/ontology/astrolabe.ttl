@@ -1,0 +1,52 @@
+@prefix : <https://knuckles-team.github.io/ontology/connector/astrolabe#> .
+@prefix core: <https://knuckles-team.github.io/ontology/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Astrolabe classes. Every class extends the parents the declared catalog of the
+# pinned medulla release holds, through rdfs:subClassOf. The pack never imports
+# the parent ontology. The join properties carry the fleet joins the spec states.
+
+:HorizonsEphemeris a owl:Class ;
+    rdfs:subClassOf core:Observation, core:Concept ;
+    rdfs:label "Horizons Ephemeris" ;
+    rdfs:comment "A horizons ephemeris record the connector serves." .
+
+:ExoplanetRecord a owl:Class ;
+    rdfs:subClassOf core:ScientificEntity, core:Concept ;
+    rdfs:label "Exoplanet Record" ;
+    rdfs:comment "A exoplanet record record the connector serves." .
+
+:GaiaSource a owl:Class ;
+    rdfs:subClassOf core:ScientificEntity, core:Concept ;
+    rdfs:label "Gaia Source" ;
+    rdfs:comment "A gaia source record the connector serves." .
+
+:SpaceWeatherFeed a owl:Class ;
+    rdfs:subClassOf core:Observation, core:Concept ;
+    rdfs:label "Space Weather Feed" ;
+    rdfs:comment "A space weather feed record the connector serves." .
+
+:identityBridge a owl:ObjectProperty ;
+    rdfs:label "identity bridge" ;
+    rdfs:comment "Links a horizons ephemeris to the identitygroup it joins on." ;
+    rdfs:domain :HorizonsEphemeris ;
+    rdfs:range core:IdentityGroup .
+
+:periodicSequence a owl:ObjectProperty ;
+    rdfs:label "periodic sequence" ;
+    rdfs:comment "Links a exoplanet record to the series it joins on." ;
+    rdfs:domain :ExoplanetRecord ;
+    rdfs:range core:Series .
+
+:issuedAsAlert a owl:ObjectProperty ;
+    rdfs:label "issued as alert" ;
+    rdfs:comment "Links a space weather feed to the alert it joins on." ;
+    rdfs:domain :SpaceWeatherFeed ;
+    rdfs:range core:Alert .
+
+:locatedInRegion a owl:ObjectProperty ;
+    rdfs:label "located in region" ;
+    rdfs:comment "Links a gaia source to the region it joins on." ;
+    rdfs:domain :GaiaSource ;
+    rdfs:range core:Region .
